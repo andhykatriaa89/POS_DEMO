@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-50: #fcf9f0;
+  --color-brand-100: #f7efd9;
+  --color-brand-200: #eeddae;
+  --color-brand-300: #e3c47a;
+  --color-brand-400: #d8aa4d;
+  --color-brand-500: #cc8f2a;
+  --color-brand-600: #b17020;
+  --color-brand-700: #8e541c;
+  --color-brand-800: #74431d;
+  --color-brand-900: #60371a;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-[#0a0a0a];
+    /* Capacitor safe areas */
+    padding-top: env(safe-area-inset-top, 0);
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
+  }
+}
+
+/* Safe area utilities */
+.safe-top { padding-top: env(safe-area-inset-top, 0); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0); }
+.safe-left { padding-left: env(safe-area-inset-left, 0); }
+.safe-right { padding-right: env(safe-area-inset-right, 0); }
+
+/* Bottom nav safe area accounting */
+.pb-bottom-nav {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Touch-friendly tap targets — minimum 44px for mobile accessibility */
+@media (max-width: 767px) {
+  button, a, select, input[type="checkbox"], input[type="radio"] {
+    min-height: 44px;
+  }
+}
+
+/* Print Styles for Receipts */
+@media print {
+  /* Clear any JS transforms (like Framer Motion) that might trap absolute positioning */
+  * {
+    transform: none !important;
+  }
+
+  /* Hide everything by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Only show the print container and its children */
+  #receipt-print-area, #receipt-print-area * {
+    visibility: visible;
+  }
+
+  /* Position it perfectly at the top left without any margins */
+  #receipt-print-area {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Remove default browser margins and headers/footers */
+  @page {
+    margin: 0;
+    /* Force width mapping for thermal */
+    size: auto; 
+  }
+}

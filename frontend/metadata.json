@@ -1,0 +1,9 @@
+{
+  "name": "The Fluid Merchant - POS & Inventory",
+  "description": "A comprehensive Point of Sale and Inventory Management system with analytics, attendance tracking, and multiple aesthetic themes.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

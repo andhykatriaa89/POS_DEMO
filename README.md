@@ -45,7 +45,7 @@
           │ HTTP REST API                     │ PostgreSQL (port 5432)
           ▼                                   ▼
 ┌─────────────────────────────────────────────────────┐
-│                VPS (202.10.37.50)                     │
+│                 VPS (your-vps-ip)                   │
 │                                                     │
 │  ┌──────────────┐              ┌──────────────────┐ │
 │  │  Fiber API    │              │   PostgreSQL DB   │ │
@@ -325,11 +325,11 @@ Developer                          GitHub                         Client (Toko)
 
 ## 🌐 API Server (VPS)
 
-API server Fiber berjalan di VPS (`202.10.37.50:8080`) dan menyediakan REST endpoint untuk operasi CRUD.
+API server Fiber berjalan di VPS (`your-vps-ip:8080`) dan menyediakan REST endpoint untuk operasi CRUD.
 
 ### Base URL
 ```
-http://202.10.37.50:8080/api
+http://your-vps-ip:8080/api
 ```
 
 ### Endpoint Utama
@@ -399,8 +399,8 @@ Ini akan menjalankan:
 
 ### Environment Variables (Opsional)
 ```bash
-DB_HOST=202.10.37.50   # Default VPS
-DB_USER=admin
+DB_HOST=127.0.0.1        # Default (localhost)
+DB_USER=postgres         # Default (localhost)
 DB_PASS=password
 DB_NAME=jpos_db
 ```
@@ -436,8 +436,8 @@ git push origin v1.0.1
 
 | Variable | Default | Deskripsi |
 |----------|---------|-----------|
-| `DB_HOST` | `202.10.37.50` | Host PostgreSQL |
-| `DB_USER` | `admin` | Username database |
+| `DB_HOST` | `127.0.0.1` | Host PostgreSQL (Default Localhost) |
+| `DB_USER` | `postgres` | Username database |
 | `DB_PASS` | `password` | Password database |
 | `DB_NAME` | `jpos_db` | Nama database |
 

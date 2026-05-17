@@ -1,0 +1,12 @@
+build/bin
+node_modules
+frontend/dist
+api-server
+api-server-linux
+
+# Environment files
+.env
+.env.local
+
+# Docker files
+postgres_data/
